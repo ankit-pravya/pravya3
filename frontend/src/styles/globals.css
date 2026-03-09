@@ -1,0 +1,134 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --pravya-primary: #5B5FCF;
+  --pravya-primary-dark: #4B4FAF;
+  --pravya-primary-light: #E8E9FF;
+  --pravya-secondary: #8B5CF6;
+  --pravya-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --pravya-gradient-subtle: linear-gradient(135deg, rgba(102,126,234,0.1) 0%, rgba(118,75,162,0.1) 100%);
+  --pravya-gradient-light: linear-gradient(135deg, #E8E9FF 0%, #F3E8FF 100%);
+  --background: #FAFBFC;
+  --surface: #FFFFFF;
+  --surface-hover: #F8F9FB;
+  --text: #0F172A;
+  --text-secondary: #475569;
+  --text-light: #64748B;
+  --text-lighter: #94A3B8;
+  --border: #E2E8F0;
+  --border-light: #F1F5F9;
+  --success: #10B981;
+  --warning: #F59E0B;
+  --danger: #EF4444;
+  --info: #3B82F6;
+  --shadow-pravya: 0 4px 20px -2px rgba(91,95,207,0.25);
+  --shadow-pravya-lg: 0 10px 40px -10px rgba(91,95,207,0.35);
+}
+
+.dark {
+  --background: #0F172A;
+  --surface: #1E293B;
+  --surface-hover: #334155;
+  --text: #F1F5F9;
+  --text-secondary: #94A3B8;
+  --text-light: #64748B;
+  --text-lighter: #475569;
+  --border: #334155;
+  --border-light: #1E293B;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-[var(--text)] font-sans antialiased;
+    letter-spacing: normal;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    letter-spacing: -0.02em;
+  }
+
+  * {
+    @apply border-border;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-5 py-2.5 rounded-[10px] text-white text-sm font-medium
+           bg-pravya-gradient shadow-pravya transition-all duration-200
+           hover:-translate-y-0.5 hover:shadow-pravya-lg active:translate-y-0;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-5 py-2.5 rounded-[10px] text-sm font-medium
+           bg-white border border-border text-[var(--text-secondary)]
+           transition-all duration-200
+           hover:border-pravya-primary hover:text-pravya-primary hover:bg-pravya-primary-light;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center px-4 py-2 rounded-lg text-sm font-medium
+           text-[var(--text-secondary)] transition-all duration-200
+           hover:bg-[var(--surface-hover)];
+  }
+
+  .card {
+    @apply bg-[var(--surface)] rounded-xl border border-[var(--border-light)] transition-all duration-300
+           hover:-translate-y-1 hover:shadow-lg;
+  }
+
+  .card-static {
+    @apply bg-[var(--surface)] rounded-xl border border-[var(--border-light)];
+  }
+
+  .input-field {
+    @apply w-full px-3 py-2.5 rounded-lg border border-[var(--border)] bg-[var(--surface)]
+           text-sm text-[var(--text)] placeholder:text-[var(--text-lighter)]
+           focus:outline-none focus:border-pravya-primary focus:ring-2 focus:ring-pravya-primary/20
+           transition-all duration-200;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wide;
+  }
+
+  .section-icon {
+    @apply w-10 h-10 rounded-lg bg-pravya-gradient-subtle flex items-center justify-center text-pravya-primary;
+  }
+
+  .sidebar-item {
+    @apply flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium
+           text-[var(--text-secondary)] transition-all duration-200
+           hover:bg-[var(--surface-hover)] hover:text-[var(--text)];
+  }
+
+  .sidebar-item-active {
+    @apply flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium
+           text-pravya-primary bg-pravya-gradient-subtle
+           border-l-[3px] border-pravya-primary;
+  }
+
+  .skeleton {
+    @apply animate-pulse bg-[var(--border-light)] rounded;
+  }
+
+  .toggle-switch {
+    @apply relative inline-flex h-[26px] w-12 cursor-pointer rounded-full
+           transition-colors duration-300 ease-in-out;
+  }
+}
+
+/* Scrollbar styles */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { @apply bg-[var(--border)] rounded-full; }
+::-webkit-scrollbar-thumb:hover { @apply bg-[var(--text-lighter)]; }
+
+/* Notification pulse */
+.notification-dot {
+  @apply w-2 h-2 rounded-full bg-danger animate-pulse-dot;
+}

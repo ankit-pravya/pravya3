@@ -1,0 +1,16 @@
+# ─── Pravya Terraform Variables ────────────────
+# Copy this to terraform.tfvars and fill in your values.
+
+aws_region  = "ap-south-1"
+environment = "production"
+domain_name = "pravya.com"
+
+# To override defaults, uncomment and set:
+# rds_instance_class    = "db.t3.medium"
+# redis_node_type       = "cache.t3.medium"
+# ecs_backend_cpu       = 512
+# ecs_backend_memory    = 1024
+# ecs_frontend_cpu      = 256
+# ecs_frontend_memory   = 512
+# backend_desired_count = 2
+# frontend_desired_count = 2
